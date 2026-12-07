@@ -127,12 +127,12 @@ npm run server:start
 
 ## Deployment
 
-The production frontend is hosted on Netlify, the Express API on Render, and registration data in MongoDB Atlas.
+The production frontend is hosted on Netlify, the Express API on AWS EC2, and registration data in MongoDB Atlas.
 
-1. Create the Netlify site and note its `netlify.app` origin. The first build will stop until the API URL is configured.
-2. Deploy the API using the repository-root `render.yaml` Blueprint. Set `MONGODB_URI` to the MongoDB Atlas connection string, `ADMIN_ACCESS_CODE` to a strong private value, and `FRONTEND_URL` to the Netlify site origin.
-3. In Netlify's environment variables, set `VITE_API_BASE_URL` to the deployed Render API origin, such as `https://your-api.onrender.com`, then deploy again.
-4. Keep `.env` local. Do not commit it or enter secrets into the frontend environment; `VITE_*` variables are included in browser code.
+1. Connect the GitHub repository to Netlify. The repository-root `netlify.toml` sets the base directory, build command, publish directory, Node.js version, and public API origin (`https://api.opeca.site`).
+2. Confirm `https://api.opeca.site/api/health` is reachable over HTTPS.
+3. Set the API service's `FRONTEND_URL` to the exact Netlify site origin (scheme and hostname, no path), then restart the API so CORS allows the deployed frontend.
+4. Keep `MONGODB_URI` and `ADMIN_ACCESS_CODE` only on the API service. Keep `.env` local; do not commit it or put secrets in frontend environment variables. `VITE_*` values are included in browser code.
 
 The API health check is available at `/api/health`. Production startup requires `MONGODB_URI`, `FRONTEND_URL`, and `ADMIN_ACCESS_CODE`.
 

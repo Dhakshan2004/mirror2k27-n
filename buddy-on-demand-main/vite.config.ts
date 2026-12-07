@@ -11,7 +11,7 @@ const isNetlifyBuild = process.env['NETLIFY'] === 'true';
 const isRailwayBuild = process.env['RAILWAY_BUILD'] === 'true';
 
 if (isNetlifyBuild && !process.env['VITE_API_BASE_URL']?.trim()) {
-  throw new Error('Set VITE_API_BASE_URL to the deployed Render API origin before building on Netlify.');
+  throw new Error('Set VITE_API_BASE_URL to the deployed API origin before building on Netlify.');
 }
 
 if (isRailwayBuild && !process.env['VITE_API_BASE_URL']?.trim()) {
