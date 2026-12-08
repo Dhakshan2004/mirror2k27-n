@@ -65,7 +65,7 @@ function EventsPage() {
         {showUploadOptions && (
           <div id="event-upload-options" className="mx-auto mt-4 flex max-w-xl flex-col gap-3 sm:flex-row">
             <a
-              href="https://forms.gle/L1AgpE3SvDj3dEN47"
+              href="https://forms.gle/mKfAk1HjfxMFC5r77"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-amber-300/70 bg-amber-300/10 px-5 py-3 text-sm font-bold text-amber-200 transition hover:border-amber-200 hover:bg-amber-300/20"
@@ -74,7 +74,7 @@ function EventsPage() {
               Upload Your PPT
             </a>
             <a
-              href="https://forms.gle/mKfAk1HjfxMFC5r77"
+              href="https://forms.gle/L1AgpE3SvDj3dEN47"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-amber-300/80 bg-amber-400/10 px-5 py-3 text-sm font-bold text-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.16)] transition hover:border-amber-200 hover:bg-amber-400/20 hover:text-amber-200"
